@@ -1,14 +1,4 @@
-"""Learning curves (training vs validation) from a run's history.csv.
-
-    python 04_plot_history.py --config config.yaml --run-name aunet_s2s1dem
-    python 04_plot_history.py --config config.yaml --run-name aunet_f0 aunet_f1 aunet_f2   # one figure per run
-    python 04_plot_history.py --history /path/to/history.csv                               # no config needed
-Writes  <work_dir>/runs/<run>/figures/learning_curves.png  (or next to the CSV with --history)
-
-Two curves per panel: training (a fixed set of 150 training chips, scored after every epoch exactly the way
-the validation chips are scored) and validation. Left: loss; right: RMSE in Mg/ha.
-Older history.csv files (before these columns were added) only have train_loss and val_*; whatever
-exists is plotted.
+"""Learning curves (training vs validation) from a run's history.csv.  
 """
 import argparse
 import os

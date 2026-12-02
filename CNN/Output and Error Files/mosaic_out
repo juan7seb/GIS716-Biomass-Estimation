@@ -1,0 +1,92 @@
+Imports successful
+Mosaic-ing Sentinel1...
+Opening all rasters...
+('VV', 'VH', 'n_obs')
+{'AREA_OR_POINT': 'Area'}
+Mosaic-ing...
+Mosaic created successfully!
+Number of input rasters: 119
+Mosaic dimensions: (2, 40000, 80000)
+Saving mosaic...
+Mosaic saved successfully: /share/jjacosta/jsnietol/GeoAI/Outputs/s1_mosaic.tif
+Mosaic-ing Sentinel2...
+Opening all rasters...
+('B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B8A', 'B11', 'B12', 'clear_obs')
+{'AREA_OR_POINT': 'Area'}
+Mosaic-ing...
+Mosaic created successfully!
+Number of input rasters: 119
+Mosaic dimensions: (10, 40000, 80000)
+Saving mosaic...
+Mosaic saved successfully: /share/jjacosta/jsnietol/GeoAI/Outputs/s2_mosaic.tif
+Mosaic-ing Digital Elevation Model...
+Opening all rasters...
+('elevation',)
+{'AREA_OR_POINT': 'Area'}
+Mosaic-ing...
+Mosaic created successfully!
+Number of input rasters: 119
+Mosaic dimensions: (1, 40000, 80000)
+Saving mosaic...
+Mosaic saved successfully: /share/jjacosta/jsnietol/GeoAI/Outputs/dem_mosaic.tif
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@n0384>
+Subject: Job 514874: <mosaic> in cluster <Hazel> Done
+
+Job <mosaic> was submitted from host <login03.hpc.ncsu.edu> by user <jsnietol> in cluster <Hazel> at Tue Nov 10 13:42:45 2026
+Job was executed on host(s) <16*n0384>, in queue <short>, as user <jsnietol> in cluster <Hazel> at Tue Nov 10 13:42:45 2026
+</home/jsnietol> was used as the home directory.
+</share/jjacosta/jsnietol/GeoAI/Scripts> was used as the working directory.
+Started at Tue Nov 10 13:42:45 2026
+Terminated at Tue Nov 10 13:52:29 2026
+Results reported at Tue Nov 10 13:52:29 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -n 16
+#BSUB -W 120
+#BSUB -R "rusage[mem=72GB]"
+#BSUB -R span[hosts=1]
+#BSUB -oo mosaic_out
+#BSUB -eo mosaic_err
+#BSUB -J mosaic
+
+source /usr/local/apps/conda/miniconda3/26.3.2/etc/profile.d/conda.sh
+
+/usr/local/apps/conda/miniconda3/26.3.2/bin/conda \
+run --prefix /share/jjacosta/jsnietol/conda/myPythonEnvironment \
+python -c "import pandas, numpy, geopandas, rasterio, tensorflow; print('Imports successful')"
+
+/usr/local/apps/conda/miniconda3/26.3.2/bin/conda \
+run --prefix /share/jjacosta/jsnietol/conda/myPythonEnvironment \
+python /share/jjacosta/jsnietol/GeoAI/Scripts/hpc_mosaic.py
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   340.99 sec.
+    Max Memory :                                 98 GB
+    Average Memory :                             50.19 GB
+    Total Requested Memory :                     72.00 GB
+    Delta Memory :                               -26.00 GB
+    Max Swap :                                   -
+    Max Processes :                              6
+    Max Threads :                                7
+    Run time :                                   584 sec.
+    Turnaround time :                            584 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <mosaic_err> for stderr output of this job.
+

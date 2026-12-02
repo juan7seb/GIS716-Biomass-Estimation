@@ -1,0 +1,165 @@
+Imports successful
+Sentinel-1 size (GB): 16.586285698
+Sentinel-2 size (GB): 82.929249752
+DEM size (GB): 17.036470699
+Same CRS: True
+Same dimensions: True
+Same resolution: True
+Same transform: False
+Same bounds: True
+Same data type: False
+Same nodata value: False
+
+--- Sentinel-1 ---
+Dimensions: (45342, 91448)
+Bands: 2
+Resolution: (0.0001042109689146007, 0.0001042109689146007)
+Bounds: BoundingBox(left=-84.57490709643068, bottom=33.199547002783284, right=-75.04502241112827, top=37.92468075530911)
+Data types: ('int16', 'int16')
+NoData: -32768.0
+
+--- Sentinel-2 ---
+Dimensions: (45342, 91448)
+Bands: 10
+Resolution: (0.0001042109689146007, 0.0001042109689146007)
+Bounds: BoundingBox(left=-84.57490709643068, bottom=33.199547002783284, right=-75.04502241112827, top=37.92468075530911)
+Data types: ('int16', 'int16', 'int16', 'int16', 'int16', 'int16', 'int16', 'int16', 'int16', 'int16')
+NoData: -32768.0
+
+--- DEM ---
+Dimensions: (45342, 91448)
+Bands: 6
+Resolution: (0.00010421096891460071, 0.00010421096891460077)
+Bounds: BoundingBox(left=-84.57490709643068, bottom=33.199547002783284, right=-75.04502241112827, top=37.92468075530911)
+Data types: ('float32', 'float32', 'float32', 'float32', 'float32', 'float32')
+NoData: nan
+Sentinel-1 bands:
+1 VV
+2 VH
+
+Sentinel-2 bands:
+1 B2
+2 B3
+3 B4
+4 B5
+5 B6
+6 B7
+7 B8
+8 B8A
+9 B11
+10 B12
+
+DEM bands:
+1 slope
+2 aspect
+3 TPI
+4 TRI
+5 roughness
+6 flowdir
+Processed rows 0–1024 / 45342
+Processed rows 1024–2048 / 45342
+Processed rows 2048–3072 / 45342
+Processed rows 3072–4096 / 45342
+Processed rows 4096–5120 / 45342
+Processed rows 5120–6144 / 45342
+Processed rows 6144–7168 / 45342
+Processed rows 7168–8192 / 45342
+Processed rows 8192–9216 / 45342
+Processed rows 9216–10240 / 45342
+Processed rows 10240–11264 / 45342
+Processed rows 11264–12288 / 45342
+Processed rows 12288–13312 / 45342
+Processed rows 13312–14336 / 45342
+Processed rows 14336–15360 / 45342
+Processed rows 15360–16384 / 45342
+Processed rows 16384–17408 / 45342
+Processed rows 17408–18432 / 45342
+Processed rows 18432–19456 / 45342
+Processed rows 19456–20480 / 45342
+Processed rows 20480–21504 / 45342
+Processed rows 21504–22528 / 45342
+Processed rows 22528–23552 / 45342
+Processed rows 23552–24576 / 45342
+Processed rows 24576–25600 / 45342
+Processed rows 25600–26624 / 45342
+Processed rows 26624–27648 / 45342
+Processed rows 27648–28672 / 45342
+Processed rows 28672–29696 / 45342
+Processed rows 29696–30720 / 45342
+Processed rows 30720–31744 / 45342
+Processed rows 31744–32768 / 45342
+Processed rows 32768–33792 / 45342
+Processed rows 33792–34816 / 45342
+Processed rows 34816–35840 / 45342
+Processed rows 35840–36864 / 45342
+Processed rows 36864–37888 / 45342
+Processed rows 37888–38912 / 45342
+Processed rows 38912–39936 / 45342
+Processed rows 39936–40960 / 45342
+Processed rows 40960–41984 / 45342
+Processed rows 41984–43008 / 45342
+Processed rows 43008–44032 / 45342
+Processed rows 44032–45056 / 45342
+Processed rows 45056–45342 / 45342
+Combined raster saved: /share/jjacosta/jsnietol/GeoAI/Outputs/s1_s2_terrain_mosaic_4326.tif
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@c057n03>
+Subject: Job 519531: <concat> in cluster <Hazel> Done
+
+Job <concat> was submitted from host <login04> by user <jsnietol> in cluster <Hazel> at Tue Nov 10 17:35:21 2026
+Job was executed on host(s) <16*c057n03>, in queue <short>, as user <jsnietol> in cluster <Hazel> at Tue Nov 10 17:35:22 2026
+</home/jsnietol> was used as the home directory.
+</share/jjacosta/jsnietol/GeoAI/Scripts> was used as the working directory.
+Started at Tue Nov 10 17:35:22 2026
+Terminated at Tue Nov 10 18:12:08 2026
+Results reported at Tue Nov 10 18:12:08 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -n 16
+#BSUB -W 120
+#BSUB -R "rusage[mem=72GB]"
+#BSUB -R span[hosts=1]
+#BSUB -oo concat_out
+#BSUB -eo concat_err
+#BSUB -J concat
+
+source /usr/local/apps/conda/miniconda3/26.3.2/etc/profile.d/conda.sh
+
+/usr/local/apps/conda/miniconda3/26.3.2/bin/conda \
+run --prefix /share/jjacosta/jsnietol/conda/myPythonEnvironment \
+python -c "import pandas, numpy, geopandas, rasterio, tensorflow; print('Imports successful')"
+
+/usr/local/apps/conda/miniconda3/26.3.2/bin/conda \
+run --prefix /share/jjacosta/jsnietol/conda/myPythonEnvironment \
+python /share/jjacosta/jsnietol/GeoAI/Scripts/hpc_concat.py
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   1978.15 sec.
+    Max Memory :                                 18 GB
+    Average Memory :                             16.41 GB
+    Total Requested Memory :                     72.00 GB
+    Delta Memory :                               54.00 GB
+    Max Swap :                                   -
+    Max Processes :                              6
+    Max Threads :                                7
+    Run time :                                   2212 sec.
+    Turnaround time :                            2207 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <concat_err> for stderr output of this job.
+

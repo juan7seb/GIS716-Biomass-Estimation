@@ -1,0 +1,14 @@
+name: geoai 
+channels:
+  - conda-forge
+dependencies:
+ - scikit-learn
+ - matplotlib
+ - numpy
+ - pandas
+ - geopandas
+ - rasterio
+ - tensorflow
+ - keras
+
+

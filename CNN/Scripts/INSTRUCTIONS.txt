@@ -1,0 +1,159 @@
+This README provides instructions on the order to run the scripts in this folder, as well as edits that may be required.
+Note that: /path/to/output/folder/ in all scripts should be replaced with your own output folder, and this must be the same folder used throughout the project.
+
+----------------------------------------------
+
+1. hpc_mosaic.py (mosaic_out and mosaic_err)
+
+Description:
+Rasters from Sentinel-1, Sentinel-2, and Copernicus DEM were downloaded as blocks, or batches. This script takes each block (of the respective sources) and mosaics them into a single raster for future processing and analysis.
+
+Edits to make:
+1. Change all instances of /path/to/GEDI/batches/ to your own path
+2. Change all instances of /path/to/DEM/batches/ to your own path
+3. Change all instances of /path/to/output/folder/ to your own output path
+
+----------------------------------------------
+
+Each of the rasters mosaiced in the above step was converted to the same CRS (EPSG:4326) in PowerShell. A Conda environment was created to do so (myPythonEnvironment), whose .yml file (geoai.yml) can be found in the same folder as this README. The code used to convert the CRS can be seen below.
+
+conda activate /path/to/conda/environment/myPythonEnvironment
+export PROJ_NETWORK=OFF
+
+gdalwarp -t_srs EPSG:4326 \
+"/path/to/output/folder/s1_mosaic.tif" \
+"/path/to/output/folder/s1_mosaic_4326.tif"
+
+gdalwarp -t_srs EPSG:4326 \
+"/path/to/output/folder/s2_mosaic.tif" \
+"/path/to/output/folder/s2_mosaic_4326.tif"
+
+gdalwarp -t_srs EPSG:4326 \
+"/path/to/output/folder/dem_mosaic.tif" \
+"/path/to/output/folder/dem_mosaic_4326.tif"
+
+conda deactivate
+
+----------------------------------------------
+
+2. dem2terrain.R
+
+Description:
+This R script is used to calculate terrain variables from the DEM, and output a new .tif with all variables.
+
+Edits to make:
+Change all instances of /path/to/conda/environment/ to your own path.
+Change all instances of /path/to/output/folder/ to your own output path
+
+----------------------------------------------
+
+3. hpc_concat.py (concat_out and concat_err)
+
+Description:
+This python script takes the mosaiced rasters from the previous script, and concatenates them into one raster with bands from Sentinel-1, Sentinel-2, and the DEM. For this project, only Sentinel-1 and Sentinel-2 rasters were concatenated, and edits needed to this script to do so are indicated below (DO NOT MAKE OTHER EDITS BEFORE DOING THIS OR LINES INDICATED BELOW WILL NO LONGER MATCH WITH THE CORRECT LINES OF CODE).
+
+Edits to make:
+1. Change all instances of /path/to/output/folder/ to your own output path
+2. If concatenation of only Sentinel-1 and Sentinel-2 is required, make the following changes:
+	a. Comment out line 13, and uncomment line 16
+	b. Uncomment lines 62-66
+	c. Comment out lines 69-73
+	d. Comment out lines 100-101
+	e. Comment out lines 125-127
+
+----------------------------------------------
+
+All the following scripts assume that only Sentinel-1 and Sentinel-2 rasters were concatenated in the previous script, the process for which has been outlined. 
+
+----------------------------------------------
+
+4. cv_blocks.py
+
+Description:
+This short script intersects the GEDI points with the Cross Validation (CV) blocks used for spatial blocking, to assign a label of "train", "test", or "val" to each GEDI point. This is to limit spatial leakage.
+
+Edits to make:
+1. Change all instances of /path/to/output/folder/ to your own output path
+2. Change all instances of /path/to/GEDI/points/ to your own GEDI point folder
+3. Change all instances of /path/to/CV/blocks/ to your own CV block folder
+
+----------------------------------------------
+
+5. hpc_points4cnn.py (points_out and points_err)
+
+Description:
+A window of pixels around each GEDI point was generated, whose size can either be 5x5 or 21x21 (selected by you, the user). To begin with, the script is set to generate a 21x21 window. This window of points is saved as a shapefile, along with a .csv with the contents of the shapefile. Furthermore, a shapefile of points is also generated, whereby every 5 consecutive GEDI points are collapsed into one point at the midpoint between them, and assigned a biomass value that is the average of all 5 points. This is used as the base points around which the 21x21 window is built, but note that the 5x5 window is not built around these averaged points, but rather around the original GEDI points.
+
+Edits to make:
+1. Change all instances of /path/to/output/folder/ to your own output path
+2. If you require a 5x5 window of pixels, make the following edits:
+	a. Uncomment line 74 and comment out line 75
+	b. Uncomment line 124 and comment out line 125
+	c. Uncomment line 141 and comment out line 142
+
+----------------------------------------------
+
+All the following scripts are set as if a 21x21 window was generated in the previous step, with instructions on edits to make if a 5x5 window was generated instead.
+
+----------------------------------------------
+
+6. hpc_rasters4cnn.py (rasters_out and rasters_err)
+
+Description:
+For the window of pixels generated in the previous script, a raster image of the same size is extracted from the concatenated raster generated after hpc_concat.py is run. These raster images are saved in a new folder, to be used as training and testing images in the next script. Furthermore, a .csv file is generated, extracting climate values at the midpoint of each raster image. 
+
+Edits to make:
+1. Change all instances of /path/to/output/folder/ to your own output path
+2. Change all instances of /path/to/climate/folder/ to your own climate folder path
+3. If you generated a 5x5 window of pixels in the previous script, make the following edits:
+	a. Uncomment line 20 and comment out line 21
+	b. Uncomment line 26 and comment out line 27
+	c. Uncomment line 34 and comment out line 35
+	d. Uncomment line 94 and comment out line 95
+
+----------------------------------------------
+
+7. hpc_bigcnn.py (bcnn_out and bcnn_err)
+
+Description
+A standard CNN is trained on the previously generated raster images to predict forest biomass. Accuracy metrics are extracted from predictions made on the testing dataset.
+
+Edits to make:
+1. Change all instances of /path/to/output/folder/ to your own output path
+2. If you generated 5x5 rasters in the previous script, make the following edits:
+	a. Uncomment line 20 and comment out line 21
+	b. Uncomment line 79 and comment out line 80
+
+----------------------------------------------
+
+7. hpc_fusecnn.py (fcnn_out and fcnn_err)
+
+Description
+A standard CNN with late fusion of climate data is trained on the raster images generated from hpc_rasters4cnn.py to predict forest biomass. Accuracy metrics are extracted from predictions made on the testing dataset.
+
+Edits to make:
+1. Change all instances of /path/to/output/folder/ to your own output path
+2. If you generated 5x5 rasters in the previous script, make the following edits:
+	a. Uncomment line 18 and comment out line 19
+	b. Uncomment line 30 and comment out line 31
+	c. Uncomment line 84 and comment out line 85
+
+----------------------------------------------
+
+8. random4rest.R
+
+Description:
+This R script runs a random forest, partial least squares, and multiple linear regression on the .csv files generated when hpc_points4cnn.py was run. A graph is also generated.
+
+Edits to make:
+1. Change all instances of /path/to/output/folder/ to your own output path
+
+----------------------------------------------
+
+
+
+
+
+
+
+

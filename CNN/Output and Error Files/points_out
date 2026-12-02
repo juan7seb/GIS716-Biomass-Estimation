@@ -1,0 +1,108 @@
+Imports successful
+Reading in the raster...
+Raster dimensions: (45342, 91448)
+Raster bounds: BoundingBox(left=-84.57490709643068, bottom=33.199547002783284, right=-75.04502241112827, top=37.92468075530911)
+Raster bands: 12
+CRS: EPSG:4326
+Transform: | 0.00, 0.00,-84.57|
+| 0.00,-0.00, 37.92|
+| 0.00, 0.00, 1.00|
+Reading in the shapefile...
+Shapefile CRS: GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AXIS["Latitude",NORTH],AXIS["Longitude",EAST],AUTHORITY["EPSG","4326"]]
+Geometry types:
+ Point    93082
+Name: count, dtype: int64
+Missing geometries: 0
+Empty geometries: 0
+Valid geometries: 93082
+First points: 0    POINT (-78.45258 36.53738)
+1    POINT (-78.45115 36.53636)
+2    POINT (-78.45067 36.53601)
+3    POINT (-78.44781 36.53396)
+4    POINT (-78.44114 36.52918)
+Name: geometry, dtype: geometry
+Raster bounds: BoundingBox(left=-84.57490709643068, bottom=33.199547002783284, right=-75.04502241112827, top=37.92468075530911)
+Shapefile bounds: [-83.69307758  34.4893402  -75.46321628  36.5816235 ]
+Point: -78.44866735191867 36.53457886734988
+Pixel: (13339, 58786)
+Generating 21x21 window...
+First 10 coordinates: [(-78.44891739427034, 36.53435011353497), (-78.44881318330143, 36.53435011353497), (-78.4487089723325, 36.53435011353497), (-78.44860476136358, 36.53435011353497), (-78.44850055039467, 36.53435011353497), (-78.44891739427034, 36.53445432450388), (-78.44881318330143, 36.53445432450388), (-78.4487089723325, 36.53445432450388), (-78.44860476136358, 36.53445432450388), (-78.44850055039467, 36.53445432450388)]
+Unique coordinates: 1000
+First 100 original point coordinates:
+0     (-78.448667, 36.534579)
+1      (-78.43818, 36.527065)
+2     (-78.433599, 36.523785)
+3     (-78.420063, 36.514091)
+4       (-78.41473, 36.51027)
+               ...           
+95    (-77.950399, 36.175101)
+96    (-77.945295, 36.171393)
+97     (-77.942936, 36.16968)
+98    (-77.940577, 36.167967)
+99     (-77.933403, 36.16275)
+Name: geometry, Length: 100, dtype: object
+First 100 pixel indices:
+[(13339, 58786), (13411, 58887), (13442, 58931), (13535, 59061), (13572, 59112), (13590, 59138), (13636, 59201), (13666, 59243), (13682, 59266), (13699, 59288), (13788, 59414), (13846, 59494), (13963, 59657), (14001, 59710), (14025, 59743), (14043, 59768), (14067, 59802), (14099, 59846), (14115, 59868), (14131, 59891), (14165, 59938), (14207, 59996), (14223, 60019), (14239, 60042), (14318, 60152), (14335, 60175), (14351, 60197), (14370, 60224), (14442, 60323), (14459, 60348), (14476, 60371), (14492, 60393), (14558, 60486), (14610, 60558), (14626, 60580), (14643, 60603), (14659, 60626), (14676, 60649), (14692, 60672), (14709, 60695), (14725, 60717), (14751, 60753), (14771, 60781), (14804, 60828), (14847, 60886), (14863, 60909), (14879, 60931), (14896, 60954), (14936, 61010), (14971, 61058), (14988, 61082), (15010, 61112), (15027, 61136), (15044, 61159), (15060, 61182), (15077, 61205), (15093, 61227), (15110, 61250), (15126, 61273), (15142, 61296), (15159, 61319), (15175, 61341), (15192, 61364), (15208, 61387), (15237, 61426), (15427, 61689), (16190, 62744), (16238, 62810), (16260, 62840), (16277, 62864), (16294, 62887), (16321, 62925), (16358, 62975), (16379, 63005), (16396, 63027), (16412, 63050), (16429, 63073), (16455, 63109), (16481, 63145), (16498, 63168), (16514, 63191), (16531, 63213), (16547, 63236), (16564, 63259), (16583, 63286), (16600, 63308), (16616, 63331), (16636, 63358), (16653, 63381), (16669, 63404), (16686, 63427), (16708, 63457), (16735, 63494), (16752, 63517), (16768, 63540), (16788, 63568), (16824, 63617), (16840, 63639), (16857, 63662), (16907, 63731)]
+Sampling the raster...
+Saving the result as a .csv file...
+Writing the new 21x21 point shapefile...
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@n0375>
+Subject: Job 561633: <points4cnn> in cluster <Hazel> Done
+
+Job <points4cnn> was submitted from host <login02.hpc.ncsu.edu> by user <jsnietol> in cluster <Hazel> at Tue Dec  1 19:31:35 2026
+Job was executed on host(s) <24*n0375>, in queue <short>, as user <jsnietol> in cluster <Hazel> at Tue Dec  1 19:31:37 2026
+</home/jsnietol> was used as the home directory.
+</share/jjacosta/jsnietol/GeoAI/Scripts> was used as the working directory.
+Started at Tue Dec  1 19:31:37 2026
+Terminated at Tue Dec  1 19:46:09 2026
+Results reported at Tue Dec  1 19:46:09 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -n 24
+#BSUB -W 120
+#BSUB -R "rusage[mem=180GB]"
+#BSUB -oo points_out
+#BSUB -eo points_err
+#BSUB -J points4cnn
+
+source /usr/local/apps/conda/miniconda3/26.3.2/etc/profile.d/conda.sh
+
+/usr/local/apps/conda/miniconda3/26.3.2/bin/conda \
+run --prefix /share/jjacosta/jsnietol/conda/myPythonEnvironment \
+python -c "import pandas, numpy, geopandas, rasterio, tensorflow; print('Imports successful')"
+
+/usr/local/apps/conda/miniconda3/26.3.2/bin/conda \
+run --prefix /share/jjacosta/jsnietol/conda/myPythonEnvironment \
+python /share/jjacosta/jsnietol/GeoAI/Scripts/hpc_points4cnn.py
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   534.70 sec.
+    Max Memory :                                 26 GB
+    Average Memory :                             19.31 GB
+    Total Requested Memory :                     180.00 GB
+    Delta Memory :                               154.00 GB
+    Max Swap :                                   -
+    Max Processes :                              6
+    Max Threads :                                7
+    Run time :                                   880 sec.
+    Turnaround time :                            874 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <points_err> for stderr output of this job.
+

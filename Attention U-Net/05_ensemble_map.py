@@ -1,20 +1,4 @@
 """Wall-to-wall 10 m AGBD map from the five cross-validation models: ensemble mean and standard deviation.
-
-Each tile is read once and predicted by all five fold models (aunet_f0 .. aunet_f4, each with its own
-normalisation statistics).
-It runs as a Slurm array (one horizontal strip per task), then a mosaic step:
-
-    python 05_ensemble_map.py --part 0 --nparts 24          # one strip (array task)
-    python 05_ensemble_map.py --nparts 24 --mosaic           # after all strips: one VRT
-
-Output (default /share/usdamcst/doli/GEDI_results_41km/ensemble_map/):
-  agbd_ens_part###.tif   strips, band 1 = mean AGBD (Mg/ha), band 2 = SD across the five models (Mg/ha)
-  agbd_ensemble.vrt      mosaic of the strips (open in QGIS/ArcGIS; convert with gdal_translate if needed)
-Nodata = -9999 (no Sentinel-2 data, or outside the forest mask).
-
---forest-mask: a land-cover raster in any CRS/resolution (e.g. NLCD 2019); pixels whose class is not in
---forest-classes are set to nodata, because the models were trained only on forest footprints.
-The NLCD forest classes are 41 deciduous, 42 evergreen, 43 mixed and 90 woody wetlands (the default).
 """
 import argparse
 import glob

@@ -172,3 +172,4 @@ print("Testing R²:", r2_score(test_labels, test_pred))
 print("MAE:", mean_absolute_error(test_labels, test_pred))
 print("RMSE:", np.sqrt(mean_squared_error(test_labels, test_pred)))
 
+model.save(out_folder + "fcnn.keras")

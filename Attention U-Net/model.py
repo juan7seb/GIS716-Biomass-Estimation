@@ -1,17 +1,4 @@
 """Attention U-Net (Oktay et al., 2018) for dense AGBD regression.
-
-Encoder: depth x [conv-BN-ReLU x2 (+ optional SE) -> maxpool]; bottleneck; decoder with
-transposed-conv upsampling. On every skip connection an additive attention gate uses the
-upsampled decoder feature (gating signal g) to weight the encoder feature x pixel by pixel:
-    alpha = sigmoid(psi(ReLU(W_g g + W_x x)));  x_hat = alpha * x
-Set attention_gates=False for a plain U-Net with identical capacity otherwise (ablation).
-Output: softplus (non-negative) AGBD / target_scale for every pixel.
-
-Late fusion of context layers (e.g. climate, ctx_channels > 0): the raw context rasters are z-scored with
-training statistics stored in the model, passed through a small per-pixel branch (two 1x1 convs), and
-concatenated with the last decoder features just before the output layer:
-    image -> encoder/decoder -> F (base_channels)      context -> 1x1 -> 1x1 -> C (ctx_hidden)
-    [F, C] -> 1x1 conv + ReLU -> 1x1 head -> softplus
 """
 import torch
 import torch.nn as nn

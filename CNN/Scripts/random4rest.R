@@ -1,5 +1,5 @@
 
-#'[Quicksticks Random Forest.]
+#'[Traditional Methods.]
 
 #Loading packages and preferences----
 
@@ -21,10 +21,11 @@ library(ranger)
 options(scipen = 999)
 set.seed(1972)
 
+folder <- "/path/to/output/folder//"
 
 #Reading in data----
 
-df_all <- read.csv("/path/to/output/folder/5x5_12.csv")
+df_all <- read.csv(paste0(folder, "5x5_12.csv"))
 df_all <- df_all[seq(12, nrow(df_all), by = 25), ]
 
 #Modeling data----
@@ -109,7 +110,7 @@ pls_rmse_5x5 <- pls_rmse
 
 #Reading in data----
 
-df_all <- read.csv("/path/to/output/folder/21x21_12.csv")
+df_all <- read.csv(paste0(folder, "21x21_12.csv"))
 df_all <- df_all[seq(220, nrow(df_all), by = 441), ]
 
 #Modeling data----
@@ -204,18 +205,21 @@ plot_df <- df %>%
                names_to = "Metric",
                values_to = "Value")
 
+plot_df$Sensor %<>% factor(., levels = c("Window Size: 5×5", "Window Size: 21×21"))
+
 ggplot(plot_df, aes(x = Model, y = Value, fill = Model)) +
   geom_col(width = 0.7, show.legend = FALSE) +
   geom_text(aes(label = ifelse(Metric == "R2", sprintf("%.3f", Value), sprintf("%.1f", Value))),
             vjust = 1, size = 12) +
-  facet_grid(Metric ~ Sensor, scales = "free_y") +
+  facet_grid(Metric ~ Sensor, scales = "free_y", switch = "y", 
+             labeller = labeller(Metric = c("R2" = "R²", "RMSE" = "RMSE (Mg/ha)"))) +
   scale_fill_brewer(palette = "Set2") +
   labs(x = NULL, y = NULL) +
-  theme_minimal(base_size = 40) +
-  theme(plot.title = element_text(face = "bold", size = 25),
+  theme_classic(base_size = 40) +
+  theme(plot.title = element_text(size = 25),
         axis.text.x = element_text(angle = 25, hjust = 1),
-        strip.text = element_text(face = "bold"),
-        panel.grid.major.x = element_blank(),
-        panel.grid.minor = element_blank()) 
+        strip.placement = "outside",
+        strip.position = "left",
+        strip.background = element_blank())
 
 

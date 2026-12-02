@@ -1,0 +1,98 @@
+# ---------------------------------------------------------------------------
+# Attention U-Net for GEDI L4A AGBD mapping in North Carolina
+# Edit the two paths below after transferring your Globus folders to Hazel.
+# ---------------------------------------------------------------------------
+paths:
+  data_root: /rs1/researchers/m/mspreng/Dipesh/        
+  work_dir:  /share/usdamcst/doli/GEDI_results_32_3
+  gedi_gpkg: gedi_2019.gpkg                                  
+  gedi_layer: null                                           # null = first layer in the gpkg
+
+sources:
+  s2:
+    glob: "S2_2019/GEDI_AGB_S2_2019_summer_batch*/*.tif"
+    bands: [B2, B3, B4, B5, B6, B7, B8, B8A, B11, B12]   # clear_obs dropped
+    nodata: 0               # the black area outside NC is 0 (files declare -32768)
+    fallback_nodata: 0
+    scale: 1               
+    valid_range: [1, 20000] 
+    resampling: bilinear
+  s1:
+    glob: "S1_2019/GEDI_AGB_S1_2019_summer_batch*/*.tif"
+    bands: [VV, VH]          # n_obs dropped
+    units: db
+    nodata: 0                # the black area outside NC
+    fallback_nodata: 0
+    scale: 0.01              # exported as dB x 100 (int16) -> dB
+    valid_range: [-50, 30]  
+    resampling: bilinear
+  dem:
+    glob: "DEM/GEDI_AGB_TOPO_3DEP_batch*/*.tif"
+    bands: null
+    nodata: auto             
+    fallback_nodata: null
+    zero_outside_s2_is_nodata: true
+    scale: 0.1               # exported as metres x 10 (int16) -> metres
+    valid_range: [-100, 2500] # metres, checked after scaling
+    resampling: bilinear
+    
+grid:
+  crs: auto      
+  res: 10        # metres
+  tile: 256      
+  pad: 64        # context read around tiles; must be >= predict.margin + terrain halo
+
+terrain:                 # computed on the fly on the GPU from the DEM
+  include_elevation: true
+  tpi_window_m: 300      # TPI = elevation - mean elevation in this square window
+  flat_slope_deg: 0.5    # eastness/northness fade smoothly to 0 below about this slope
+
+gedi:                    
+  agbd_col: agbd         # dependent variable (Mg/ha)
+  se_col: agbd_se        
+  id_col: shot_number
+  lon_col: lon
+  lat_col: lat
+  filters: []            
+  agbd_range: [0, 500]       
+
+chips:
+  min_labels: 3          # a 256x256 tile needs at least this many footprints to become a training chip
+
+splits:                  # spatial-block cross-validation 
+  block_tiles: 16       # block = 16 x 16 tiles = 41 km
+  n_folds: 5
+  test_fold: 0
+  val_fold: 1
+  buffer_tiles: 1        # train/val tiles touching a test block are dropped
+  seed: 42
+
+model:
+  base_channels: 32      # 32-64-128-256-512, about 8 M parameters
+  depth: 4
+  attention_gates: true  # false = plain U-Net (ablation)
+  se_blocks: false       # true = add squeeze-and-excitation channel attention (sensor weighting)
+  dropout: 0.15
+
+train:
+  run_name: aunet_s2s1dem
+  batch_size: 16
+  epochs: 100
+  lr: 0.0005
+  weight_decay: 0.0001
+  warmup_epochs: 5
+  patience: 30           # early stopping on validation RMSE
+  loss: mse            # huber | mse
+  huber_delta: 50.0      # Mg/ha
+  target_scale: 100.0    # network predicts AGBD / 100
+  footprint_px: 3        # prediction averaged over 3x3 px (~30 m) at each footprint before the loss
+  weight_by_se: false    # weight each footprint by 1/agbd_se^2
+  augment: true          # flips + 90-degree rotations, with eastness/northness rotated to match
+  amp: true
+  num_workers: 8
+  stats_chips: 300       # training chips sampled to compute normalisation statistics
+  seed: 42
+
+predict:
+  margin: 32             # overlap read around each tile at inference (only the centre is kept)
+  batch_size: 8

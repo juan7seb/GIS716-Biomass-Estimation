@@ -1,0 +1,19 @@
+name: gedi_agb
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=2.0        # 00b_block_size.py uses np.trapezoid
+  - pandas>=2.0
+  - pyyaml
+  - rasterio>=1.3
+  - geopandas>=0.14
+  - pyogrio
+  - pyproj
+  - shapely
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - pip
+  - pip:
+      - torch>=2.2   # the Linux wheel from PyPI includes CUDA

@@ -1,9 +1,4 @@
 """Step 3 - evaluate on every held-out footprint (test blocks by default).
-
-Predictions are made with full overlap context (same path as the statewide map) and averaged
-over footprint_px at each footprint. Writes a per-footprint CSV keyed by fp_id plus metrics overall and by AGBD bin.
-
-    python 03_evaluate.py --config config.yaml
 """
 import argparse
 import os
